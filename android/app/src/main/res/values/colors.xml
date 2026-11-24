@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <color name="bakery_bg">#FFF9EB</color>
+    <color name="bakery_surface">#FFFEFA</color>
+    <color name="bakery_surface_low">#FFF1EC</color>
+    <color name="bakery_surface_container">#FFEAE1</color>
+    <color name="bakery_surface_high">#FFE2D7</color>
+    <color name="bakery_primary">#8D4F00</color>
+    <color name="bakery_primary_dark">#6B3B00</color>
+    <color name="bakery_primary_fixed">#FFDCC0</color>
+    <color name="bakery_secondary">#FFD447</color>
+    <color name="bakery_secondary_container">#FED346</color>
+    <color name="bakery_secondary_cream">#FFF1C2</color>
+    <color name="bakery_text_primary">#301305</color>
+    <color name="bakery_text_secondary">#554334</color>
+    <color name="bakery_outline">#887362</color>
+    <color name="bakery_border">#E9D8B7</color>
+    <color name="bakery_success">#38865B</color>
+    <color name="bakery_success_bg">#E6F4EA</color>
+    <color name="bakery_warning">#D88A16</color>
+    <color name="bakery_warning_bg">#FEF7E0</color>
+    <color name="bakery_error">#BA1A1A</color>
+    <color name="bakery_error_bg">#FFDAD6</color>
+    <color name="bakery_info">#1967D2</color>
+    <color name="bakery_info_bg">#E8F0FE</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

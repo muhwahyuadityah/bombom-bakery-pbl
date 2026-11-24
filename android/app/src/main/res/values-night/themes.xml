@@ -1,7 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.BombomBakery" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+<resources>
+    <!-- Keep Warm Bakery palette consistent across system themes -->
+    <style name="Base.Theme.BombomBakery" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/bakery_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/bakery_primary_fixed</item>
+        <item name="colorOnPrimaryContainer">@color/bakery_text_primary</item>
+        <item name="colorSecondary">@color/bakery_secondary_container</item>
+        <item name="colorOnSecondary">@color/bakery_text_primary</item>
+        <item name="colorSurface">@color/bakery_surface</item>
+        <item name="colorOnSurface">@color/bakery_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/bakery_text_secondary</item>
+        <item name="colorOutline">@color/bakery_border</item>
+        <item name="colorError">@color/bakery_error</item>
+        <item name="android:colorBackground">@color/bakery_bg</item>
+        <item name="android:statusBarColor">@color/bakery_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Bombom Bakery</string>
+    <string name="app_subtitle">Sistem Manajemen Operasional Internal</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_orders">Pesanan</string>
+    <string name="nav_inventory">Stok</string>
+    <string name="nav_products">Produk</string>
+    <string name="nav_reports">Laporan</string>
 </resources>
