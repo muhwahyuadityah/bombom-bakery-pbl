@@ -1,0 +1,45 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+keystore.properties
+local.properties
+google-services.json
+
+# Laravel / PHP
+backend/vendor/
+backend/node_modules/
+backend/public/hot
+backend/public/storage
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php
+backend/.phpunit.result.cache
+
+# Android / Gradle / Kotlin
+android/.gradle/
+android/build/
+android/*/build/
+android/captures/
+android/.cxx/
+android/.idea/
+*.iml
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE / OS / Office temp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.pptx
+~$*.xlsx
