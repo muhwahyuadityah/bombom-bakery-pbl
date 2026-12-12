@@ -7,11 +7,13 @@ use App\Models\ChannelPrice;
 use App\Models\Order;
 use App\Models\ProductVariant;
 use App\Models\SalesChannel;
+use App\Models\SecurityAuditLog;
 use App\Services\StockService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
@@ -52,7 +54,7 @@ class OrderController extends Controller
             'notes' => ['nullable', 'string', 'max:500'],
             'confirm_immediately' => ['sometimes', 'boolean'],
             'items' => ['required', 'array', 'min:1'],
-            'items.*.variant_id' => ['required', 'integer', 'exists:product_variants,id'],
+            'items.*.variant_id' => ['required', 'integer', Rule::exists('product_variants', 'id')->whereNull('deleted_at')],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:10000'],
         ]);
 
@@ -153,8 +155,13 @@ class OrderController extends Controller
 
     public function cancel(Request $request, Order $order): JsonResponse
     {
-        return response()->json([
-            'data' => $this->stockService->cancelOrder($order->id, $request->user()->id),
+        $cancelled = $this->stockService->cancelOrder($order->id, $request->user()->id);
+
+        SecurityAuditLog::record('order_cancelled', $request, $request->user(), details: [
+            'order_id' => $cancelled->id,
+            'order_number' => $cancelled->order_number,
         ]);
+
+        return response()->json(['data' => $cancelled]);
     }
 }

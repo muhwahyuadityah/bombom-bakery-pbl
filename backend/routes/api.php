@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/auth/firebase-login', [AuthController::class, 'firebaseLogin'])->middleware('throttle:login');
 
 Route::middleware(['auth:sanctum', 'throttle:api', 'role:admin,superadmin'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
@@ -22,8 +23,12 @@ Route::middleware(['auth:sanctum', 'throttle:api', 'role:admin,superadmin'])->gr
     Route::get('/products', [ProductController::class, 'index']);
     Route::post('/products', [ProductController::class, 'storeProduct']);
     Route::patch('/products/{product}', [ProductController::class, 'updateProduct']);
+    Route::delete('/products/{product}', [ProductController::class, 'destroyProduct']);
+    Route::post('/products/{product}/image', [ProductController::class, 'uploadProductImage']);
     Route::post('/products/{product}/variants', [ProductController::class, 'storeVariant']);
     Route::patch('/variants/{variant}', [ProductController::class, 'updateVariant']);
+    Route::delete('/variants/{variant}', [ProductController::class, 'destroyVariant']);
+    Route::post('/variants/{variant}/image', [ProductController::class, 'uploadVariantImage']);
     Route::put('/variants/{variant}/prices', [ProductController::class, 'updateChannelPrices']);
 
     Route::get('/inventory', [InventoryController::class, 'index']);

@@ -114,4 +114,6 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    'password_login_enabled' => filter_var(env('AUTH_PASSWORD_LOGIN_ENABLED', true), FILTER_VALIDATE_BOOL),
+
 ];

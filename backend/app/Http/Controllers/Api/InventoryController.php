@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProductVariant;
+use App\Models\SecurityAuditLog;
 use App\Models\StockHistory;
 use App\Services\StockService;
 use Illuminate\Http\JsonResponse;
@@ -73,12 +74,20 @@ class InventoryController extends Controller
             'note' => ['required', 'string', 'max:255'],
         ]);
 
+        $before = $variant->physical_stock;
         $updated = $this->stockService->adjustStock(
             variantId: $variant->id,
             newPhysicalStock: $data['physical_stock'],
             userId: $request->user()->id,
             note: $data['note'],
         );
+
+        SecurityAuditLog::record('stock_adjusted', $request, $request->user(), details: [
+            'variant_id' => $variant->id,
+            'physical_before' => $before,
+            'physical_after' => $updated->physical_stock,
+            'note' => $data['note'],
+        ]);
 
         return response()->json(['data' => $updated]);
     }

@@ -119,6 +119,11 @@ class ReportController extends Controller
 
         $writer->close();
 
+        SecurityAuditLog::record('report_exported', $request, $request->user(), details: [
+            'from' => $from,
+            'to' => $to,
+        ]);
+
         return response()
             ->download($filePath, "laporan-bombom-bakery-{$from}-{$to}.xlsx")
             ->deleteFileAfterSend(true);
