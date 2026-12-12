@@ -10,6 +10,8 @@
 keystore.properties
 local.properties
 google-services.json
+firebase-credentials.json
+backend/storage/app/firebase/
 
 # Laravel / PHP
 backend/vendor/
@@ -43,3 +45,17 @@ desktop.ini
 ~$*.docx
 ~$*.pptx
 ~$*.xlsx
+
+# Local PBL deliverables, raw media, and draft assets
+video-pjbl/
+luaran-pbl/
+*.mp4
+Laporan Akhir Kelompok 3.pdf
+Laporan_Akhir_Aplikasi_Mobile_Kelompok_3.docx
+RPP Aplikasi Mobile (2).docx
+RPP Kelompok 3.pdf
+Template_Laporan_Akhir_Aplikasi Mobile.docx
+design ui.jpeg
+refrensi poster.jpeg
+logo jtik.jpg
+logo-pnup.png
