@@ -21,6 +21,7 @@ data class ProductSummaryDto(
     val id: Long,
     val name: String,
     val category: String,
+    @SerializedName("image_url") val imageUrl: String? = null,
     @SerializedName("is_active") val isActive: Boolean = true,
 )
 
@@ -29,20 +30,25 @@ data class ProductVariantDto(
     @SerializedName("product_id") val productId: Long,
     val sku: String?,
     val name: String,
+    @SerializedName("image_url") val imageUrl: String? = null,
     @SerializedName("physical_stock") val physicalStock: Int,
     @SerializedName("reserved_stock") val reservedStock: Int,
     @SerializedName("minimum_stock") val minimumStock: Int,
     @SerializedName("available_stock") val availableStock: Int,
     @SerializedName("is_low_stock") val isLowStock: Boolean,
     @SerializedName("is_active") val isActive: Boolean,
+    @SerializedName("sold_last_30d") val soldLast30d: Int? = 0,
     val product: ProductSummaryDto? = null,
     @SerializedName("channel_prices") val channelPrices: List<ChannelPriceDto> = emptyList(),
-)
+) {
+    val soldCount: Int get() = soldLast30d ?: 0
+}
 
 data class ProductDto(
     val id: Long,
     val name: String,
     val category: String,
+    @SerializedName("image_url") val imageUrl: String? = null,
     @SerializedName("is_active") val isActive: Boolean,
     val variants: List<ProductVariantDto> = emptyList(),
 )
@@ -79,3 +85,10 @@ data class UpdateVariantRequest(
 data class UpdateChannelPricesRequest(
     val prices: List<ChannelPriceInput>,
 )
+
+fun ProductVariantDto.outletPrice(): Int? =
+    channelPrices.firstOrNull { it.channel?.code == "outlet" }?.price
+        ?: channelPrices.firstOrNull()?.price
+
+fun ProductVariantDto.ojolPrice(): Int? =
+    channelPrices.firstOrNull { it.channel?.code in setOf("grabfood", "gofood", "shopeefood") }?.price

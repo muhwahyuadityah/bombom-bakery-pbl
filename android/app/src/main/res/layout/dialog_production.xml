@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/bakery_surface"
@@ -26,7 +25,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
@@ -36,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:text="+6" />
+            android:text="+6 pcs" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPreset12"
@@ -45,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:text="+12" />
+            android:text="+12 pcs" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPreset24"
@@ -53,16 +52,15 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="+24" />
+            android:text="+24 pcs" />
     </LinearLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Bombom.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:hint="Jumlah Produksi (pcs/pack)"
-        app:boxBackgroundColor="@color/bakery_bg">
+        android:hint="Jumlah Produksi (pcs/pack)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etQuantity"
@@ -72,12 +70,11 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Bombom.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:hint="Catatan Batch (opsional)"
-        app:boxBackgroundColor="@color/bakery_bg">
+        android:hint="Catatan Batch (opsional)">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etNote"
@@ -90,7 +87,7 @@
         android:id="@+id/btnSave"
         style="@style/Widget.Bombom.PrimaryButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginTop="16dp"
         android:text="Simpan Produksi" />
 </LinearLayout>

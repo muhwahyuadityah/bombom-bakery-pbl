@@ -13,6 +13,14 @@ object Formatters {
 
     fun rupiah(amount: Long): String = "Rp ${idrFormat.format(amount)}"
 
+    fun resolveMediaUrl(apiBaseUrl: String, pathOrUrl: String?): String? {
+        val raw = pathOrUrl?.trim().orEmpty()
+        if (raw.isEmpty()) return null
+        if (raw.startsWith("http://") || raw.startsWith("https://")) return raw
+        val origin = apiBaseUrl.substringBefore("/api/").trimEnd('/')
+        return "$origin/${raw.trimStart('/')}"
+    }
+
     fun statusLabel(status: String): String = when (status) {
         "pending" -> "Menunggu"
         "confirmed" -> "Dikonfirmasi"
@@ -36,6 +44,33 @@ object Formatters {
         "reservation_released" -> "Lepas Alokasi"
         "adjustment" -> "Penyesuaian Manual"
         else -> type
+    }
+
+    fun auditEventLabel(event: String): String = when (event) {
+        "firebase_login_success" -> "Login Firebase"
+        "firebase_login_failed" -> "Token Firebase Ditolak"
+        "firebase_login_unregistered" -> "Akun Tak Terdaftar"
+        "login_success" -> "Login Berhasil"
+        "login_failed" -> "Login Gagal"
+        "login_blocked_inactive" -> "Akun Nonaktif Diblokir"
+        "password_login_disabled" -> "Login Langsung Diblokir"
+        "access_denied" -> "Akses Ditolak (403)"
+        "logout" -> "Logout"
+        "user_created" -> "Admin Dibuat"
+        "user_updated" -> "Akun Diubah"
+        "price_updated" -> "Harga Diubah"
+        "stock_adjusted" -> "Koreksi Stok"
+        "order_cancelled" -> "Pesanan Dibatalkan"
+        "product_deleted" -> "Produk Dihapus"
+        "variant_deleted" -> "Varian Dihapus"
+        "report_exported" -> "Ekspor Laporan"
+        else -> event
+    }
+
+    fun shortTimestamp(iso: String?): String {
+        val raw = iso?.trim().orEmpty()
+        if (raw.length < 16) return raw.ifEmpty { "-" }
+        return raw.substring(0, 16).replace('T', ' ')
     }
 
     fun parseError(error: Throwable): String {

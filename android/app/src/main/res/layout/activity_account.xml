@@ -9,26 +9,26 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bakery_surface"
-        android:elevation="2dp"
+        android:background="@drawable/bg_header_wash"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="8dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
 
         <ImageButton
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_cream"
             android:contentDescription="Kembali"
+            android:padding="12dp"
             android:src="@drawable/ic_back"
             app:tint="@color/bakery_text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:text="Akun &amp; Pengaturan"
             android:textColor="@color/bakery_text_primary"
@@ -47,68 +47,94 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Bombom.Card"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_espresso_hero"
+                android:elevation="6dp"
+                android:orientation="vertical"
+                android:padding="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvRoleBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_pill_cream"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
-                        android:textColor="@color/bakery_primary_dark"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="@color/bakery_bg"
+                        android:contentDescription="@string/app_name"
+                        android:padding="2dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/logo_bombom_bakery"
+                        app:shapeAppearanceOverlay="@style/Widget.Bombom.CircleAvatar" />
 
-                    <TextView
-                        android:id="@+id/tvName"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/bakery_text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvEmail"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textColor="@color/bakery_text_secondary"
-                        android:textSize="13sp" />
+                        <TextView
+                            android:id="@+id/tvRoleBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_honey_pill"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="3dp"
+                            android:textColor="@color/bakery_espresso"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Token sesi tersimpan terenkripsi di Android Keystore."
-                        android:textColor="@color/bakery_success"
-                        android:textSize="12sp" />
+                        <TextView
+                            android:id="@+id/tvName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/bakery_espresso_text"
+                            android:textSize="19sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvEmail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/bakery_espresso_subtext"
+                            android:textSize="13sp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_tonal_box"
+                    android:backgroundTint="@color/bakery_espresso_chip"
+                    android:padding="12dp"
+                    android:text="Firebase Auth + token terenkripsi Android Keystore aktif."
+                    android:textColor="@color/bakery_espresso_subtext"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardDebugServer"
                 style="@style/Widget.Bombom.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:visibility="gone">
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                app:cardCornerRadius="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -119,12 +145,11 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                        style="@style/Widget.Bombom.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:hint="Base URL API"
-                        app:boxBackgroundColor="@color/bakery_bg">
+                        android:layout_marginTop="10dp"
+                        android:hint="Base URL API">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etBaseUrl"
@@ -139,7 +164,7 @@
                         style="@style/Widget.Bombom.SecondaryButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="10dp"
                         android:text="Simpan URL Debug" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -148,7 +173,7 @@
                 android:id="@+id/layoutUserManagement"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="18dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
@@ -169,10 +194,11 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAddAdmin"
-                        style="@style/Widget.Bombom.SecondaryButton"
+                        style="@style/Widget.Bombom.WarmYellowButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="+ Tambah Admin" />
+                        android:text="Tambah Admin"
+                        app:icon="@drawable/ic_add" />
                 </LinearLayout>
 
                 <TextView
@@ -180,8 +206,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@color/bakery_error_bg"
-                    android:padding="10dp"
+                    android:background="@drawable/bg_tonal_error"
+                    android:padding="12dp"
                     android:textColor="@color/bakery_error"
                     android:textSize="13sp"
                     android:visibility="gone" />
@@ -190,19 +216,68 @@
                     android:id="@+id/rvUsers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutAuditLogs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Log Keamanan Terbaru"
+                        android:textColor="@color/bakery_text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRefreshAuditLogs"
+                        style="@style/Widget.Bombom.SecondaryButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Muat Ulang" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAuditLogsStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tonal_box"
+                    android:padding="12dp"
+                    android:textColor="@color/bakery_text_secondary"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvAuditLogs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
                     android:nestedScrollingEnabled="false" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
-                style="@style/Widget.Bombom.SecondaryButton"
+                style="@style/Widget.Bombom.DangerButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="52dp"
                 android:layout_marginTop="20dp"
-                android:text="Keluar (Logout)"
-                android:textColor="@color/bakery_error"
-                app:strokeColor="@color/bakery_error" />
+                android:text="Keluar (Logout)" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

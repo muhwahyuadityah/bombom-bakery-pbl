@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm Dark Espresso Mode (First-class Dark Appearance) -->
+    <color name="bakery_bg">#191008</color>
+    <color name="bakery_header_wash">#2A1A0D</color>
+    <color name="bakery_surface">#24160B</color>
+    <color name="bakery_surface_low">#322012</color>
+    <color name="bakery_surface_container">#3B2616</color>
+    <color name="bakery_surface_high">#4A301D</color>
+
+    <!-- Espresso Hero stays richly roasted with golden contrast -->
+    <color name="bakery_espresso">#3A200B</color>
+    <color name="bakery_espresso_start">#4B2B11</color>
+    <color name="bakery_espresso_end">#281406</color>
+    <color name="bakery_espresso_text">#FFF8E7</color>
+    <color name="bakery_espresso_subtext">#FFE5B4</color>
+    <color name="bakery_espresso_chip">#5C3819</color>
+
+    <!-- Caramel Bake & Honey Gold Accents -->
+    <color name="bakery_primary">#F79E1B</color>
+    <color name="bakery_primary_start">#FFA92E</color>
+    <color name="bakery_primary_end">#E57D00</color>
+    <color name="bakery_primary_dark">#FFD18C</color>
+    <color name="bakery_primary_pressed">#D97700</color>
+    <color name="bakery_primary_fixed">#4F2D0B</color>
+
+    <color name="bakery_secondary">#FED33C</color>
+    <color name="bakery_secondary_container">#FED33C</color>
+    <color name="bakery_secondary_cream">#453512</color>
+
+    <!-- High-Contrast Cream Typography -->
+    <color name="bakery_text_primary">#FFF5E4</color>
+    <color name="bakery_text_secondary">#D4B89B</color>
+    <color name="bakery_outline">#9E8064</color>
+    <color name="bakery_border">#4B3420</color>
+
+    <!-- Semantic Operational Status (Dark Mode Tuned) -->
+    <color name="bakery_success">#7CE0A3</color>
+    <color name="bakery_success_bg">#183B26</color>
+    <color name="bakery_warning">#FFD166</color>
+    <color name="bakery_warning_bg">#422E0A</color>
+    <color name="bakery_error">#FFB4AB</color>
+    <color name="bakery_error_bg">#4E1818</color>
+    <color name="bakery_info">#9EC5FF</color>
+    <color name="bakery_info_bg">#172F4F</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

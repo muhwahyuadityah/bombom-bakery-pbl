@@ -15,36 +15,16 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
-            android:paddingTop="16dp"
+            android:paddingTop="10dp"
             android:paddingBottom="8dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Produk &amp; Harga Kanal"
-                android:textColor="@color/bakery_text_primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Atur katalog aktif dan harga eksplisit per kanal penjualan"
-                android:textColor="@color/bakery_text_secondary"
-                android:textSize="12sp" />
-
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                style="@style/Widget.Bombom.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:hint="Filter nama produk atau kategori"
-                app:boxBackgroundColor="@color/bakery_surface"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp">
+                android:hint="Cari nama roti atau kategori..."
+                app:startIconDrawable="@drawable/ic_search"
+                app:startIconTint="@color/bakery_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSearch"
@@ -60,8 +40,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@color/bakery_error_bg"
-                android:padding="10dp"
+                android:background="@drawable/bg_tonal_error"
+                android:padding="12dp"
                 android:textColor="@color/bakery_error"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -84,7 +64,7 @@
                     android:clipToPadding="false"
                     android:paddingHorizontal="16dp"
                     android:paddingTop="4dp"
-                    android:paddingBottom="88dp" />
+                    android:paddingBottom="164dp" />
 
                 <TextView
                     android:id="@+id/tvEmpty"
@@ -106,11 +86,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="104dp"
         android:backgroundTint="@color/bakery_primary"
         android:text="Tambah Produk"
         android:textAllCaps="false"
         android:textColor="@color/white"
+        android:textStyle="bold"
+        app:cornerRadius="999dp"
         app:icon="@drawable/ic_add"
         app:iconTint="@color/white" />
 

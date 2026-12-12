@@ -4,18 +4,23 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bombombakery.app.BombomApp
+import com.bombombakery.app.core.ui.MotionSupport
+import com.bombombakery.app.core.ui.ProductImageHelper
+import com.bombombakery.app.core.ui.showCapsule
 import com.bombombakery.app.core.util.UiState
 import com.bombombakery.app.core.util.simpleVmFactory
 import com.bombombakery.app.data.model.SalesChannelDto
 import com.bombombakery.app.data.repository.ProductRepository
 import com.bombombakery.app.databinding.FragmentProductsBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class ProductsFragment : Fragment() {
@@ -29,34 +34,85 @@ class ProductsFragment : Fragment() {
     }
 
     private var currentChannels: List<SalesChannelDto> = emptyList()
+    private var pendingPhotoProductId: Long? = null
+    private var pendingPhotoVariantId: Long? = null
 
-    private val productsAdapter = ProductsAdapter(
-        onToggleProduct = { product, active ->
-            viewModel.toggleProduct(product.id, active)
-        },
-        onAddVariant = { product ->
-            ChannelPriceBottomSheet.showAddVariant(
-                requireContext(),
-                product,
-                currentChannels,
-            ) { name, sku, minStock, prices ->
-                viewModel.createVariant(product.id, name, sku, minStock, prices)
-            }
-        },
-        onToggleVariant = { variant, active ->
-            viewModel.toggleVariant(variant.id, active)
-        },
-        onEditPrices = { product, variant ->
-            ChannelPriceBottomSheet.showEditPrices(
-                requireContext(),
-                product,
-                variant,
-                currentChannels,
-            ) { prices ->
-                viewModel.updateChannelPrices(variant.id, prices)
-            }
-        },
-    )
+    private val pickMedia = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val productId = pendingPhotoProductId
+        val variantId = pendingPhotoVariantId
+        pendingPhotoProductId = null
+        pendingPhotoVariantId = null
+        if (uri == null || (productId == null && variantId == null)) return@registerForActivityResult
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            runCatching { ProductImageHelper.toCompressedMultipart(requireContext(), uri) }
+                .onSuccess { part ->
+                    if (variantId != null) {
+                        viewModel.uploadVariantImage(variantId, part)
+                    } else if (productId != null) {
+                        viewModel.uploadProductImage(productId, part)
+                    }
+                }
+                .onFailure { showCapsule(it.message ?: "Gagal memproses foto.", isError = true) }
+        }
+    }
+
+    private val productsAdapter by lazy {
+        ProductsAdapter(
+            apiBaseUrl = app.tokenManager.getBaseUrl(),
+            onPickPhoto = { product ->
+                pendingPhotoVariantId = null
+                pendingPhotoProductId = product.id
+                pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            onPickVariantPhoto = { variant ->
+                pendingPhotoProductId = null
+                pendingPhotoVariantId = variant.id
+                pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            onToggleProduct = { product, active ->
+                viewModel.toggleProduct(product.id, active)
+            },
+            onDeleteProduct = { product ->
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Hapus Produk?")
+                    .setMessage("${product.name} beserta seluruh variannya akan dihapus dari katalog dan Dashboard (riwayat pesanan tetap aman).")
+                    .setNegativeButton("Batal", null)
+                    .setPositiveButton("Hapus") { _, _ -> viewModel.deleteProduct(product.id) }
+                    .show()
+            },
+            onAddVariant = { product ->
+                ChannelPriceBottomSheet.showAddVariant(
+                    requireContext(),
+                    product,
+                    currentChannels,
+                ) { name, sku, minStock, prices ->
+                    viewModel.createVariant(product.id, name, sku, minStock, prices)
+                }
+            },
+            onToggleVariant = { variant, active ->
+                viewModel.toggleVariant(variant.id, active)
+            },
+            onEditPrices = { product, variant ->
+                ChannelPriceBottomSheet.showEditPrices(
+                    requireContext(),
+                    product,
+                    variant,
+                    currentChannels,
+                ) { prices ->
+                    viewModel.updateChannelPrices(variant.id, prices)
+                }
+            },
+            onDeleteVariant = { variant ->
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Hapus Varian?")
+                    .setMessage("Varian ${variant.name} akan dihapus dari katalog dan Dashboard (riwayat pesanan tetap aman).")
+                    .setNegativeButton("Batal", null)
+                    .setPositiveButton("Hapus") { _, _ -> viewModel.deleteVariant(variant.id) }
+                    .show()
+            },
+        )
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -77,6 +133,7 @@ class ProductsFragment : Fragment() {
             viewModel.setSearch(text?.toString().orEmpty())
         }
 
+        MotionSupport.attachTactilePress(binding.fabAddProduct)
         binding.fabAddProduct.setOnClickListener {
             ChannelPriceBottomSheet.showAddProduct(requireContext()) { name, category ->
                 viewModel.createProduct(name, category)
@@ -110,7 +167,7 @@ class ProductsFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.feedback.collect { msg ->
                 if (msg != null) {
-                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    showCapsule(msg)
                     viewModel.clearFeedback()
                 }
             }

@@ -2,16 +2,18 @@ package com.bombombakery.app.ui.orders
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bombombakery.app.BombomApp
+import com.bombombakery.app.core.ui.MotionSupport
+import com.bombombakery.app.core.ui.showCapsule
 import com.bombombakery.app.core.util.Formatters
 import com.bombombakery.app.core.util.UiState
 import com.bombombakery.app.core.util.applyOrderStatusStyle
 import com.bombombakery.app.core.util.applySystemBarInsets
+import com.bombombakery.app.core.util.enableWarmEdgeToEdge
 import com.bombombakery.app.core.util.simpleVmFactory
 import com.bombombakery.app.data.model.OrderDto
 import com.bombombakery.app.data.repository.OrderRepository
@@ -36,6 +38,7 @@ class OrderDetailActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableWarmEdgeToEdge()
         binding = ActivityOrderDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarInsets()
@@ -46,6 +49,7 @@ class OrderDetailActivity : AppCompatActivity() {
             return
         }
 
+        MotionSupport.attachTactilePress(binding.btnBack, binding.btnPrimaryAction, binding.btnCancelOrder)
         binding.btnBack.setOnClickListener { finish() }
         binding.rvItems.layoutManager = LinearLayoutManager(this)
         binding.rvItems.adapter = itemsAdapter
@@ -75,7 +79,7 @@ class OrderDetailActivity : AppCompatActivity() {
         lifecycleScope.launch {
             viewModel.actionMessage.collect { msg ->
                 if (msg != null) {
-                    Toast.makeText(this@OrderDetailActivity, msg, Toast.LENGTH_SHORT).show()
+                    showCapsule(msg)
                     viewModel.clearMessage()
                 }
             }
@@ -87,6 +91,7 @@ class OrderDetailActivity : AppCompatActivity() {
     private fun bindOrder(order: OrderDto) {
         binding.tvTitleOrderNumber.text = order.orderNumber
         binding.tvStatusBadge.applyOrderStatusStyle(order.status)
+        updateStepper(order.status)
 
         binding.tvStockStateBanner.text = when {
             order.stockDeducted -> "Status Stok: Stok fisik sudah dipotong saat pesanan selesai."
@@ -150,6 +155,41 @@ class OrderDetailActivity : AppCompatActivity() {
                 }
             }
             else -> binding.layoutActions.visibility = View.GONE
+        }
+    }
+
+    private fun updateStepper(status: String) {
+        fun styleStep(view: android.widget.TextView, bgRes: Int, textRes: Int) {
+            view.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                androidx.core.content.ContextCompat.getColor(this, bgRes),
+            )
+            view.setTextColor(androidx.core.content.ContextCompat.getColor(this, textRes))
+        }
+
+        styleStep(binding.stepPending, com.bombombakery.app.R.color.bakery_surface_low, com.bombombakery.app.R.color.bakery_text_secondary)
+        styleStep(binding.stepConfirmed, com.bombombakery.app.R.color.bakery_surface_low, com.bombombakery.app.R.color.bakery_text_secondary)
+        styleStep(binding.stepFinal, com.bombombakery.app.R.color.bakery_surface_low, com.bombombakery.app.R.color.bakery_text_secondary)
+
+        when (status) {
+            "pending" -> {
+                binding.stepFinal.text = "3. Selesai"
+                styleStep(binding.stepPending, com.bombombakery.app.R.color.bakery_secondary, com.bombombakery.app.R.color.bakery_text_primary)
+            }
+            "confirmed" -> {
+                binding.stepFinal.text = "3. Selesai"
+                styleStep(binding.stepPending, com.bombombakery.app.R.color.bakery_success_bg, com.bombombakery.app.R.color.bakery_success)
+                styleStep(binding.stepConfirmed, com.bombombakery.app.R.color.bakery_info_bg, com.bombombakery.app.R.color.bakery_info)
+            }
+            "completed" -> {
+                binding.stepFinal.text = "3. Selesai"
+                styleStep(binding.stepPending, com.bombombakery.app.R.color.bakery_success_bg, com.bombombakery.app.R.color.bakery_success)
+                styleStep(binding.stepConfirmed, com.bombombakery.app.R.color.bakery_success_bg, com.bombombakery.app.R.color.bakery_success)
+                styleStep(binding.stepFinal, com.bombombakery.app.R.color.bakery_success, com.bombombakery.app.R.color.white)
+            }
+            "cancelled" -> {
+                binding.stepFinal.text = "Dibatalkan"
+                styleStep(binding.stepFinal, com.bombombakery.app.R.color.bakery_error_bg, com.bombombakery.app.R.color.bakery_error)
+            }
         }
     }
 

@@ -4,17 +4,21 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bombombakery.app.BombomApp
 import com.bombombakery.app.BuildConfig
+import com.bombombakery.app.core.ui.CapsuleNotifier
+import com.bombombakery.app.core.ui.MotionSupport
+import com.bombombakery.app.core.ui.showCapsule
 import com.bombombakery.app.core.util.UiState
 import com.bombombakery.app.core.util.applySystemBarInsets
+import com.bombombakery.app.core.util.enableWarmEdgeToEdge
 import com.bombombakery.app.core.util.simpleVmFactory
 import com.bombombakery.app.data.repository.AuthRepository
+import com.bombombakery.app.data.repository.ReportRepository
 import com.bombombakery.app.data.repository.UserRepository
 import com.bombombakery.app.databinding.ActivityAccountBinding
 import com.bombombakery.app.databinding.DialogAddAdminBinding
@@ -34,6 +38,7 @@ class AccountActivity : AppCompatActivity() {
             AccountViewModel(
                 AuthRepository(app.apiClient, app.tokenManager),
                 UserRepository(app.apiClient),
+                ReportRepository(app.apiClient),
                 isSuperadmin,
             )
         }
@@ -43,12 +48,16 @@ class AccountActivity : AppCompatActivity() {
         viewModel.toggleActive(user.id, isActive)
     }
 
+    private val auditLogsAdapter = AuditLogsAdapter()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableWarmEdgeToEdge()
         binding = ActivityAccountBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarInsets()
 
+        MotionSupport.attachTactilePress(binding.btnBack, binding.btnLogout, binding.btnAddAdmin, binding.btnRefreshAuditLogs)
         binding.btnBack.setOnClickListener { finish() }
 
         binding.tvRoleBadge.text = if (isSuperadmin) "SUPERADMIN (PEMILIK)" else "ADMIN OPERASIONAL"
@@ -60,7 +69,7 @@ class AccountActivity : AppCompatActivity() {
             binding.etBaseUrl.setText(app.tokenManager.getBaseUrl())
             binding.btnSaveServerUrl.setOnClickListener {
                 app.tokenManager.setDebugBaseUrl(binding.etBaseUrl.text?.toString().orEmpty())
-                Toast.makeText(this, "URL Debug diperbarui: ${app.tokenManager.getBaseUrl()}", Toast.LENGTH_SHORT).show()
+                showCapsule("URL Debug diperbarui: ${app.tokenManager.getBaseUrl()}")
             }
         }
 
@@ -70,6 +79,12 @@ class AccountActivity : AppCompatActivity() {
             binding.rvUsers.adapter = usersAdapter
             binding.btnAddAdmin.setOnClickListener { showAddAdminDialog() }
             viewModel.loadUsers()
+
+            binding.layoutAuditLogs.visibility = View.VISIBLE
+            binding.rvAuditLogs.layoutManager = LinearLayoutManager(this)
+            binding.rvAuditLogs.adapter = auditLogsAdapter
+            binding.btnRefreshAuditLogs.setOnClickListener { viewModel.loadAuditLogs() }
+            viewModel.loadAuditLogs()
         }
 
         binding.btnLogout.setOnClickListener {
@@ -102,9 +117,33 @@ class AccountActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
+            viewModel.auditLogsState.collect { state ->
+                when (state) {
+                    is UiState.Loading -> {
+                        binding.tvAuditLogsStatus.visibility = View.VISIBLE
+                        binding.tvAuditLogsStatus.text = "Memuat log keamanan..."
+                    }
+                    is UiState.Success -> {
+                        auditLogsAdapter.submitList(state.data)
+                        if (state.data.isEmpty()) {
+                            binding.tvAuditLogsStatus.visibility = View.VISIBLE
+                            binding.tvAuditLogsStatus.text = "Belum ada catatan log keamanan."
+                        } else {
+                            binding.tvAuditLogsStatus.visibility = View.GONE
+                        }
+                    }
+                    is UiState.Error -> {
+                        binding.tvAuditLogsStatus.visibility = View.VISIBLE
+                        binding.tvAuditLogsStatus.text = state.message
+                    }
+                }
+            }
+        }
+
+        lifecycleScope.launch {
             viewModel.feedback.collect { msg ->
                 if (msg != null) {
-                    Toast.makeText(this@AccountActivity, msg, Toast.LENGTH_SHORT).show()
+                    showCapsule(msg)
                     viewModel.clearFeedback()
                 }
             }
@@ -133,7 +172,7 @@ class AccountActivity : AppCompatActivity() {
             val pass = b.etPassword.text?.toString().orEmpty()
 
             if (name.isEmpty() || email.isEmpty() || pass.length < 8) {
-                Toast.makeText(this, "Isi nama, email, dan password minimal 8 karakter.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, this, "Isi nama, email, dan password minimal 8 karakter.", isError = true)
                 return@setOnClickListener
             }
             viewModel.createAdmin(name, email, pass)

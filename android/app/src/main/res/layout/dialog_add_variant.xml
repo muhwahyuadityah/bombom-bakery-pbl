@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/bakery_surface">
@@ -21,12 +20,11 @@
             android:textStyle="bold" />
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Bombom.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Nama Varian (contoh: Box Isi 6)"
-            app:boxBackgroundColor="@color/bakery_bg">
+            android:layout_marginTop="14dp"
+            android:hint="Nama Varian (contoh: Box Isi 6)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etVariantName"
@@ -36,12 +34,11 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Bombom.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:hint="SKU (opsional)"
-            app:boxBackgroundColor="@color/bakery_bg">
+            android:hint="SKU (opsional)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSku"
@@ -51,12 +48,11 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Bombom.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:hint="Batas Stok Minimum"
-            app:boxBackgroundColor="@color/bakery_bg">
+            android:hint="Batas Stok Minimum">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMinStock"
@@ -69,7 +65,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="16dp"
             android:text="Harga Awal per Kanal (Rp)"
             android:textColor="@color/bakery_text_primary"
             android:textSize="14sp"
@@ -86,7 +82,7 @@
             android:id="@+id/btnSave"
             style="@style/Widget.Bombom.PrimaryButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
             android:layout_marginTop="16dp"
             android:text="Simpan Varian" />
     </LinearLayout>

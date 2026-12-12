@@ -1,236 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/swipeRefresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bakery_bg">
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="112dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="16dp">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Bombom.Card"
+            <!-- Espresso Hero Card (#573416 -> #351D0A) -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_espresso_hero"
+                android:elevation="6dp"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Halo, Staf"
+                    android:textColor="@color/bakery_espresso_text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRoleSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/bakery_espresso_subtext"
+                    android:textSize="12sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:id="@+id/tvGreeting"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Halo, Staf"
-                        android:textColor="@color/bakery_text_primary"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRoleSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textColor="@color/bakery_text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuickNewOrder"
-                    style="@style/Widget.Bombom.PrimaryButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:text="+ Buat Pesanan"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuickProduction"
-                    style="@style/Widget.Bombom.SecondaryButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:backgroundTint="@color/bakery_secondary_cream"
-                    android:text="+ Catat Produksi"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Widget.Bombom.Card"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1">
+                    android:layout_marginTop="16dp"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:id="@+id/boxHeroHighlight"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1.35"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvHeroMetricLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Omzet Selesai Hari Ini"
+                            android:textColor="@color/bakery_espresso_subtext"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvTodaySales"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFeatureSettings="tnum"
+                            android:text="Rp 0"
+                            android:textColor="@color/bakery_secondary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="0.85"
+                        android:background="@drawable/bg_tonal_box"
+                        android:backgroundTint="@color/bakery_espresso_chip"
+                        android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="14dp">
+                        android:paddingVertical="10dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pesanan Hari Ini"
-                            android:textColor="@color/bakery_text_secondary"
-                            android:textSize="12sp" />
+                            android:text="Hari Ini"
+                            android:textColor="@color/bakery_espresso_subtext"
+                            android:textSize="11sp" />
 
                         <TextView
                             android:id="@+id/tvTodayOrders"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:fontFeatureSettings="tnum"
                             android:text="0"
-                            android:textColor="@color/bakery_text_primary"
-                            android:textSize="24sp"
+                            android:textColor="@color/bakery_espresso_text"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/Widget.Bombom.Card"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/bakery_secondary_cream">
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="0.85"
+                        android:background="@drawable/bg_tonal_box"
+                        android:backgroundTint="@color/bakery_espresso_chip"
+                        android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="14dp">
+                        android:paddingVertical="10dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pesanan Aktif"
-                            android:textColor="@color/bakery_primary_dark"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:text="Antrean"
+                            android:textColor="@color/bakery_espresso_subtext"
+                            android:textSize="11sp" />
 
                         <TextView
                             android:id="@+id/tvActiveOrders"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:fontFeatureSettings="tnum"
                             android:text="0"
-                            android:textColor="@color/bakery_text_primary"
-                            android:textSize="24sp"
+                            android:textColor="@color/bakery_secondary"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Bombom.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Penjualan Selesai Hari Ini"
-                        android:textColor="@color/bakery_text_secondary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/tvTodaySales"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Rp 0"
-                        android:textColor="@color/bakery_primary_dark"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvErrorBanner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@color/bakery_error_bg"
-                android:padding="10dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_tonal_error"
+                android:padding="12dp"
                 android:textColor="@color/bakery_error"
                 android:visibility="gone" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp"
-                android:text="Peringatan Stok Menipis"
-                android:textColor="@color/bakery_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvEmptyLowStock"
+            <!-- Horizontal Carousel: Top 10 Menu Roti Bombom -->
+            <LinearLayout
+                android:id="@+id/headerMenuShowcase"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/bakery_success_bg"
-                android:padding="12dp"
-                android:text="Semua stok varian dalam kondisi aman."
-                android:textColor="@color/bakery_success"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Menu Roti Bombom"
+                    android:textColor="@color/bakery_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnSeeAllMenu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="Lihat Semua →"
+                    android:textColor="@color/bakery_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvEmptyMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tonal_box"
+                android:padding="14dp"
+                android:text="Belum ada menu aktif. Tambahkan produk di tab Produk."
+                android:textColor="@color/bakery_text_secondary"
                 android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvLowStock"
+                android:id="@+id/rvMenuShowcase"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false" />
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingEnd="8dp"
+                android:visibility="gone" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Recent Orders -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="18dp"
                 android:layout_marginBottom="8dp"
-                android:text="Pesanan Terbaru"
-                android:textColor="@color/bakery_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Pesanan Terbaru"
+                    android:textColor="@color/bakery_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnSeeAllOrders"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="Semua Pesanan →"
+                    android:textColor="@color/bakery_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvEmptyRecentOrders"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/bakery_surface_low"
-                android:padding="12dp"
+                android:background="@drawable/bg_tonal_box"
+                android:padding="14dp"
                 android:text="Belum ada pesanan hari ini."
                 android:textColor="@color/bakery_text_secondary"
                 android:visibility="gone" />
@@ -242,5 +250,5 @@
                 android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

@@ -12,6 +12,7 @@ import com.bombombakery.app.data.model.SalesChannelDto
 import com.bombombakery.app.data.model.UpdateChannelPricesRequest
 import com.bombombakery.app.data.model.UpdateProductRequest
 import com.bombombakery.app.data.model.UpdateVariantRequest
+import okhttp3.MultipartBody
 
 class ProductRepository(private val apiClient: ApiClient) {
     private fun api(): ProductApi = apiClient.service(ProductApi::class.java)
@@ -52,5 +53,27 @@ class ProductRepository(private val apiClient: ApiClient) {
         prices: List<ChannelPriceInput>,
     ): Result<ProductVariantDto> = safeApiCall {
         api().updateChannelPrices(variantId, UpdateChannelPricesRequest(prices)).data
+    }
+
+    suspend fun uploadProductImage(
+        productId: Long,
+        image: MultipartBody.Part,
+    ): Result<ProductDto> = safeApiCall {
+        api().uploadProductImage(productId, image).data
+    }
+
+    suspend fun uploadVariantImage(
+        variantId: Long,
+        image: MultipartBody.Part,
+    ): Result<ProductVariantDto> = safeApiCall {
+        api().uploadVariantImage(variantId, image).data
+    }
+
+    suspend fun deleteProduct(productId: Long): Result<String> = safeApiCall {
+        api().deleteProduct(productId).message
+    }
+
+    suspend fun deleteVariant(variantId: Long): Result<String> = safeApiCall {
+        api().deleteVariant(variantId).message
     }
 }

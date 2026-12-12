@@ -45,3 +45,12 @@ data class ReportSummaryResponse(
     @SerializedName("sales_by_channel") val salesByChannel: List<ChannelSalesDto>,
     @SerializedName("top_variants") val topVariants: List<TopVariantDto>,
 )
+
+data class AuditLogDto(
+    val id: Long,
+    val email: String? = null,
+    val event: String,
+    @SerializedName("ip_address") val ipAddress: String? = null,
+    val path: String? = null,
+    @SerializedName("created_at") val createdAt: String? = null,
+)

@@ -6,10 +6,12 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bombombakery.app.R
+import com.bombombakery.app.core.ui.ProductImageHelper
 import com.bombombakery.app.data.model.ProductVariantDto
 import com.bombombakery.app.databinding.ItemLowStockCardBinding
 
 class LowStockAdapter(
+    private val apiBaseUrl: String,
     private val items: MutableList<ProductVariantDto> = mutableListOf(),
 ) : RecyclerView.Adapter<LowStockAdapter.VH>() {
 
@@ -30,6 +32,11 @@ class LowStockAdapter(
         val productName = item.product?.name?.let { "$it - ${item.name}" } ?: item.name
         b.tvVariantName.text = productName
         b.tvProductCategory.text = item.product?.category ?: "Varian"
+        ProductImageHelper.bindThumbnail(
+            b.ivVariantPhoto,
+            apiBaseUrl,
+            item.imageUrl ?: item.product?.imageUrl,
+        )
         b.tvPhysical.text = "${item.physicalStock} pcs"
         b.tvReserved.text = "${item.reservedStock} pcs"
         b.tvAvailable.text = "${item.availableStock} pcs"

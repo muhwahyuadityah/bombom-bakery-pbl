@@ -16,12 +16,11 @@
         android:textStyle="bold" />
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Bombom.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:hint="Nama Lengkap"
-        app:boxBackgroundColor="@color/bakery_bg">
+        android:layout_marginTop="14dp"
+        android:hint="Nama Lengkap">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etName"
@@ -31,12 +30,11 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Bombom.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:hint="Email Login"
-        app:boxBackgroundColor="@color/bakery_bg">
+        android:hint="Email Login">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etEmail"
@@ -46,12 +44,11 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.Bombom.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:hint="Password Minimal 8 Karakter"
-        app:boxBackgroundColor="@color/bakery_bg"
         app:endIconMode="password_toggle">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -65,7 +62,7 @@
         android:id="@+id/btnSave"
         style="@style/Widget.Bombom.PrimaryButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginTop="16dp"
         android:text="Buat Akun Admin" />
 </LinearLayout>

@@ -32,9 +32,17 @@ class OrdersAdapter(
         b.tvChannelBadge.text = order.channel?.name ?: "Kanal"
         b.tvStatusBadge.applyOrderStatusStyle(order.status)
         b.tvCustomer.text = order.customerName?.takeIf { it.isNotBlank() } ?: "Pelanggan Outlet"
-        b.tvItemsSummary.text = order.items.joinToString(", ") {
-            "${it.quantity}x ${it.productNameSnapshot} (${it.variantNameSnapshot})"
-        }.ifEmpty { "Tidak ada item" }
+        b.tvItemsSummary.text = when {
+            order.items.isEmpty() -> "Tidak ada item"
+            order.items.size == 1 -> {
+                val first = order.items.first()
+                "${first.quantity}x ${first.productNameSnapshot} (${first.variantNameSnapshot})"
+            }
+            else -> {
+                val first = order.items.first()
+                "${first.quantity}x ${first.productNameSnapshot} (+${order.items.size - 1} varian lainnya)"
+            }
+        }
         b.tvTotal.text = Formatters.rupiah(order.totalAmount)
         b.tvPayment.text = Formatters.paymentLabel(order.paymentMethod)
         b.root.setOnClickListener { onClick(order) }

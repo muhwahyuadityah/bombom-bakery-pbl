@@ -15,6 +15,7 @@ import com.bombombakery.app.BombomApp
 import com.bombombakery.app.R
 import com.bombombakery.app.core.util.UiState
 import com.bombombakery.app.core.util.simpleVmFactory
+import com.bombombakery.app.data.model.OrderDto
 import com.bombombakery.app.data.repository.OrderRepository
 import com.bombombakery.app.databinding.FragmentOrdersBinding
 import kotlinx.coroutines.Job
@@ -31,11 +32,19 @@ class OrdersFragment : Fragment() {
         simpleVmFactory { OrdersViewModel(OrderRepository(app.apiClient)) }
     }
 
+    private var selectedDatePrefix: String? = null
+    private var latestOrders: List<OrderDto> = emptyList()
+
     private val ordersAdapter = OrdersAdapter { order ->
         startActivity(
             Intent(requireContext(), OrderDetailActivity::class.java)
                 .putExtra(OrderDetailActivity.EXTRA_ORDER_ID, order.id),
         )
+    }
+
+    private val dateStripAdapter = DateStripAdapter { dateIso ->
+        selectedDatePrefix = dateIso
+        renderFilteredOrders()
     }
 
     private var searchJob: Job? = null
@@ -50,14 +59,14 @@ class OrdersFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        binding.rvDateStrip.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.rvDateStrip.adapter = dateStripAdapter
+
         binding.rvOrders.layoutManager = LinearLayoutManager(requireContext())
         binding.rvOrders.adapter = ordersAdapter
 
         binding.swipeRefresh.setOnRefreshListener { viewModel.load() }
-
-        binding.fabNewOrder.setOnClickListener {
-            startActivity(Intent(requireContext(), CreateOrderActivity::class.java))
-        }
 
         binding.chipGroupStatus.setOnCheckedStateChangeListener { _, checkedIds ->
             val status = when (checkedIds.firstOrNull()) {
@@ -98,9 +107,8 @@ class OrdersFragment : Fragment() {
                     is UiState.Success -> {
                         binding.swipeRefresh.isRefreshing = false
                         binding.tvErrorBanner.visibility = View.GONE
-                        ordersAdapter.submitList(state.data)
-                        binding.tvEmptyOrders.visibility =
-                            if (state.data.isEmpty()) View.VISIBLE else View.GONE
+                        latestOrders = state.data
+                        renderFilteredOrders()
                     }
                     is UiState.Error -> {
                         binding.swipeRefresh.isRefreshing = false
@@ -110,6 +118,17 @@ class OrdersFragment : Fragment() {
                 }
             }
         }
+    }
+
+    private fun renderFilteredOrders() {
+        val datePrefix = selectedDatePrefix
+        val shown = if (datePrefix == null) {
+            latestOrders
+        } else {
+            latestOrders.filter { it.createdAt?.startsWith(datePrefix) == true }
+        }
+        ordersAdapter.submitList(shown)
+        binding.tvEmptyOrders.visibility = if (shown.isEmpty()) View.VISIBLE else View.GONE
     }
 
     override fun onResume() {

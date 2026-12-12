@@ -1,27 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bakery_bg">#FFF9EB</color>
-    <color name="bakery_surface">#FFFEFA</color>
-    <color name="bakery_surface_low">#FFF1EC</color>
-    <color name="bakery_surface_container">#FFEAE1</color>
-    <color name="bakery_surface_high">#FFE2D7</color>
-    <color name="bakery_primary">#8D4F00</color>
-    <color name="bakery_primary_dark">#6B3B00</color>
-    <color name="bakery_primary_fixed">#FFDCC0</color>
-    <color name="bakery_secondary">#FFD447</color>
-    <color name="bakery_secondary_container">#FED346</color>
-    <color name="bakery_secondary_cream">#FFF1C2</color>
-    <color name="bakery_text_primary">#301305</color>
-    <color name="bakery_text_secondary">#554334</color>
-    <color name="bakery_outline">#887362</color>
-    <color name="bakery_border">#E9D8B7</color>
-    <color name="bakery_success">#38865B</color>
-    <color name="bakery_success_bg">#E6F4EA</color>
-    <color name="bakery_warning">#D88A16</color>
-    <color name="bakery_warning_bg">#FEF7E0</color>
-    <color name="bakery_error">#BA1A1A</color>
-    <color name="bakery_error_bg">#FFDAD6</color>
-    <color name="bakery_info">#1967D2</color>
-    <color name="bakery_info_bg">#E8F0FE</color>
+    <!-- Pilihan A: Soft Buttercream + Espresso Hero + Warm Gradients -->
+    <color name="bakery_bg">#FFFBF2</color>
+    <color name="bakery_header_wash">#FFEAD0</color>
+    <color name="bakery_surface">#FFFFFF</color>
+    <color name="bakery_surface_low">#F7E5CA</color>
+    <color name="bakery_surface_container">#F5E6D3</color>
+    <color name="bakery_surface_high">#EAD3B5</color>
+
+    <!-- Espresso Logo Contrast Surfaces -->
+    <color name="bakery_espresso">#4A2B11</color>
+    <color name="bakery_espresso_start">#573416</color>
+    <color name="bakery_espresso_end">#351D0A</color>
+    <color name="bakery_espresso_text">#FFF8E7</color>
+    <color name="bakery_espresso_subtext">#FFE5B4</color>
+    <color name="bakery_espresso_chip">#68401D</color>
+
+    <!-- Caramel Bake & Honey Gold Accents -->
+    <color name="bakery_primary">#F28C00</color>
+    <color name="bakery_primary_start">#F79E1B</color>
+    <color name="bakery_primary_end">#E57D00</color>
+    <color name="bakery_primary_dark">#8D4F00</color>
+    <color name="bakery_primary_pressed">#C96B00</color>
+    <color name="bakery_primary_fixed">#FFE2BF</color>
+
+    <color name="bakery_secondary">#FED33C</color>
+    <color name="bakery_secondary_container">#FED33C</color>
+    <color name="bakery_secondary_cream">#FFF2C4</color>
+
+    <!-- Warm Espresso Typography -->
+    <color name="bakery_text_primary">#3B200B</color>
+    <color name="bakery_text_secondary">#7D5A3C</color>
+    <color name="bakery_outline">#9A7B5E</color>
+    <color name="bakery_border">#EAD8C0</color>
+
+    <!-- Semantic Operational Status -->
+    <color name="bakery_success">#246B43</color>
+    <color name="bakery_success_bg">#E4F4EA</color>
+    <color name="bakery_warning">#9A5B00</color>
+    <color name="bakery_warning_bg">#FFF1C2</color>
+    <color name="bakery_error">#B31B1B</color>
+    <color name="bakery_error_bg">#FDE4E1</color>
+    <color name="bakery_info">#1558B0</color>
+    <color name="bakery_info_bg">#E6EFFC</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

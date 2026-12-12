@@ -2,7 +2,7 @@ package com.bombombakery.app.ui.inventory
 
 import android.content.Context
 import android.view.LayoutInflater
-import android.widget.Toast
+import com.bombombakery.app.core.ui.CapsuleNotifier
 import com.bombombakery.app.data.model.ProductVariantDto
 import com.bombombakery.app.databinding.DialogAdjustStockBinding
 import com.bombombakery.app.databinding.DialogProductionBinding
@@ -34,7 +34,7 @@ object ProductionBottomSheet {
         b.btnSave.setOnClickListener {
             val qty = b.etQuantity.text?.toString()?.trim()?.toIntOrNull()
             if (qty == null || qty <= 0) {
-                Toast.makeText(context, "Masukkan jumlah produksi minimal 1.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Masukkan jumlah produksi minimal 1.", isError = true)
                 return@setOnClickListener
             }
             onSubmit(qty, b.etNote.text?.toString())
@@ -62,15 +62,16 @@ object ProductionBottomSheet {
             val newPhysical = b.etPhysicalStock.text?.toString()?.trim()?.toIntOrNull()
             val note = b.etNote.text?.toString()?.trim().orEmpty()
             if (newPhysical == null || newPhysical < variant.reservedStock) {
-                Toast.makeText(
+                CapsuleNotifier.show(
+                    dialog.window,
                     context,
                     "Stok fisik tidak boleh kurang dari stok dialokasikan (${variant.reservedStock}).",
-                    Toast.LENGTH_LONG,
-                ).show()
+                    isError = true,
+                )
                 return@setOnClickListener
             }
             if (note.isEmpty()) {
-                Toast.makeText(context, "Alasan penyesuaian wajib diisi.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Alasan penyesuaian wajib diisi.", isError = true)
                 return@setOnClickListener
             }
             onSubmit(newPhysical, note)

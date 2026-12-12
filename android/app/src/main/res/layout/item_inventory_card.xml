@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Widget.Bombom.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp">
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -21,7 +23,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingEnd="8dp">
 
                 <TextView
                     android:id="@+id/tvProductVariant"
@@ -45,35 +48,33 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_pill_cream"
-                android:backgroundTint="@color/bakery_error_bg"
-                android:paddingHorizontal="10dp"
+                android:paddingHorizontal="11dp"
                 android:paddingVertical="4dp"
-                android:text="Stok Tipis"
-                android:textColor="@color/bakery_error"
+                android:text="AMAN"
                 android:textSize="11sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@color/bakery_surface_low"
-            android:orientation="horizontal"
-            android:paddingVertical="10dp">
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_tonal_box"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fisik"
+                    android:text="Stok Fisik"
                     android:textColor="@color/bakery_text_secondary"
                     android:textSize="11sp" />
 
@@ -81,6 +82,8 @@
                     android:id="@+id/tvPhysicalStock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFeatureSettings="tnum"
                     android:textColor="@color/bakery_text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -89,14 +92,17 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_tonal_box"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Dialokasikan"
+                    android:text="Dipesan"
                     android:textColor="@color/bakery_text_secondary"
                     android:textSize="11sp" />
 
@@ -104,29 +110,37 @@
                     android:id="@+id/tvReservedStock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/bakery_warning"
+                    android:layout_marginTop="2dp"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/bakery_primary_dark"
                     android:textSize="17sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/boxAvailable"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:background="@drawable/bg_tonal_success"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tersedia"
                     android:textColor="@color/bakery_text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvAvailableStock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFeatureSettings="tnum"
                     android:textColor="@color/bakery_success"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -136,26 +150,27 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRecordProduction"
-                style="@style/Widget.Bombom.PrimaryButton"
+                style="@style/Widget.Bombom.EspressoButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="+ Produksi" />
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1.3"
+                android:text="Catat Produksi"
+                app:icon="@drawable/ic_add" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAdjustStock"
                 style="@style/Widget.Bombom.SecondaryButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:text="Penyesuaian" />
+                android:text="Sesuaikan"
+                app:icon="@drawable/ic_tune" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,21 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Widget.Bombom.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp">
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivProductPhoto"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/bakery_surface_low"
+                android:clickable="true"
+                android:contentDescription="Ubah foto produk"
+                android:focusable="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_products"
+                app:shapeAppearanceOverlay="@style/Widget.Bombom.RoundedThumb" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -36,13 +51,25 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_pill_cream"
+                    android:background="@drawable/bg_honey_pill"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="3dp"
-                    android:textColor="@color/bakery_primary_dark"
+                    android:textColor="@color/bakery_espresso"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnDeleteProduct"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_circle_cream"
+                android:backgroundTint="@color/bakery_error_bg"
+                android:contentDescription="Hapus produk"
+                android:padding="10dp"
+                android:src="@drawable/ic_delete"
+                app:tint="@color/bakery_error" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switchProductActive"
@@ -51,19 +78,22 @@
                 android:contentDescription="Aktifkan produk" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/llVariants"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvVariantsHorizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical" />
+            android:layout_marginTop="14dp"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:paddingEnd="4dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddVariant"
             style="@style/Widget.Bombom.SecondaryButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="+ Tambah Varian Baru" />
+            android:layout_marginTop="12dp"
+            android:text="Tambah Varian Baru"
+            app:icon="@drawable/ic_add" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

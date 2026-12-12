@@ -12,6 +12,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import okhttp3.MultipartBody
 
 data class ProductsCatalogState(
     val channels: List<SalesChannelDto>,
@@ -132,6 +133,50 @@ class ProductsViewModel(private val repo: ProductRepository) : ViewModel() {
             repo.updateChannelPrices(variantId, prices)
                 .onSuccess {
                     _feedback.value = "Harga multi-kanal diperbarui."
+                    load()
+                }
+                .onFailure { _feedback.value = Formatters.parseError(it) }
+        }
+    }
+
+    fun uploadProductImage(productId: Long, image: MultipartBody.Part) {
+        viewModelScope.launch {
+            repo.uploadProductImage(productId, image)
+                .onSuccess {
+                    _feedback.value = "Foto produk ${it.name} diperbarui."
+                    load()
+                }
+                .onFailure { _feedback.value = Formatters.parseError(it) }
+        }
+    }
+
+    fun uploadVariantImage(variantId: Long, image: MultipartBody.Part) {
+        viewModelScope.launch {
+            repo.uploadVariantImage(variantId, image)
+                .onSuccess {
+                    _feedback.value = "Foto varian ${it.name} diperbarui."
+                    load()
+                }
+                .onFailure { _feedback.value = Formatters.parseError(it) }
+        }
+    }
+
+    fun deleteProduct(productId: Long) {
+        viewModelScope.launch {
+            repo.deleteProduct(productId)
+                .onSuccess { msg ->
+                    _feedback.value = msg
+                    load()
+                }
+                .onFailure { _feedback.value = Formatters.parseError(it) }
+        }
+    }
+
+    fun deleteVariant(variantId: Long) {
+        viewModelScope.launch {
+            repo.deleteVariant(variantId)
+                .onSuccess { msg ->
+                    _feedback.value = msg
                     load()
                 }
                 .onFailure { _feedback.value = Formatters.parseError(it) }

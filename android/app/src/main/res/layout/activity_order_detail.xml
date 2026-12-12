@@ -9,19 +9,19 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bakery_surface"
-        android:elevation="2dp"
+        android:background="@drawable/bg_header_wash"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="8dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
 
         <ImageButton
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_cream"
             android:contentDescription="Kembali"
+            android:padding="12dp"
             android:src="@drawable/ic_back"
             app:tint="@color/bakery_text_primary" />
 
@@ -29,8 +29,9 @@
             android:id="@+id/tvTitleOrderNumber"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
+            android:fontFeatureSettings="tnum"
             android:text="Detail Pesanan"
             android:textColor="@color/bakery_text_primary"
             android:textSize="18sp"
@@ -40,7 +41,6 @@
             android:id="@+id/tvStatusBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
             android:background="@drawable/bg_pill_cream"
             android:paddingHorizontal="12dp"
             android:paddingVertical="5dp"
@@ -61,8 +61,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:background="@color/bakery_error_bg"
-        android:padding="10dp"
+        android:background="@drawable/bg_tonal_error"
+        android:padding="12dp"
         android:textColor="@color/bakery_error"
         android:textSize="13sp"
         android:visibility="gone" />
@@ -79,13 +79,67 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Visual 3-Step Order Progress Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Bombom.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/stepPending"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_cream"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="1. Menunggu"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/stepConfirmed"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_cream"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="2. Konfirmasi"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/stepFinal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_pill_cream"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="3. Selesai"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <TextView
                 android:id="@+id/tvStockStateBanner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_pill_cream"
-                android:padding="12dp"
+                android:background="@drawable/bg_tonal_box"
+                android:padding="14dp"
                 android:textColor="@color/bakery_text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -93,18 +147,19 @@
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Bombom.Card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Informasi Pesanan"
+                        android:text="Pelanggan"
                         android:textColor="@color/bakery_text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -113,9 +168,9 @@
                         android:id="@+id/tvCustomer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:textColor="@color/bakery_text_primary"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -128,9 +183,11 @@
 
                     <TextView
                         android:id="@+id/tvNotes"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_tonal_box"
+                        android:padding="12dp"
                         android:textColor="@color/bakery_text_secondary"
                         android:textSize="13sp"
                         android:visibility="gone" />
@@ -141,18 +198,19 @@
                 style="@style/Widget.Bombom.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp">
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="4dp"
+                        android:layout_marginBottom="6dp"
                         android:text="Rincian Item"
                         android:textColor="@color/bakery_text_secondary"
                         android:textSize="12sp"
@@ -164,32 +222,31 @@
                         android:layout_height="wrap_content"
                         android:nestedScrollingEnabled="false" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="10dp"
-                        android:background="@color/bakery_border" />
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_espresso_hero"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Total Pembayaran"
-                            android:textColor="@color/bakery_text_primary"
-                            android:textSize="15sp"
+                            android:textColor="@color/bakery_espresso_text"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvTotalAmount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/bakery_primary_dark"
-                            android:textSize="18sp"
+                            android:fontFeatureSettings="tnum"
+                            android:textColor="@color/bakery_secondary"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -202,26 +259,27 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/bakery_surface"
-        android:elevation="6dp"
+        android:elevation="10dp"
         android:orientation="vertical"
-        android:padding="14dp"
+        android:padding="16dp"
         android:visibility="gone">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPrimaryAction"
             style="@style/Widget.Bombom.PrimaryButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Konfirmasi Pesanan" />
+            android:layout_height="52dp"
+            android:background="@drawable/bg_caramel_cta"
+            android:text="Konfirmasi Pesanan"
+            app:backgroundTint="@null"
+            app:icon="@drawable/ic_check" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelOrder"
-            style="@style/Widget.Bombom.SecondaryButton"
+            style="@style/Widget.Bombom.DangerButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Batalkan Pesanan"
-            android:textColor="@color/bakery_error"
-            app:strokeColor="@color/bakery_error" />
+            android:text="Batalkan Pesanan" />
     </LinearLayout>
 </LinearLayout>

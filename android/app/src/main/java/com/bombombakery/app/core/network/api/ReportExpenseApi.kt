@@ -1,5 +1,6 @@
 package com.bombombakery.app.core.network.api
 
+import com.bombombakery.app.data.model.AuditLogDto
 import com.bombombakery.app.data.model.CreateExpenseRequest
 import com.bombombakery.app.data.model.DataWrapper
 import com.bombombakery.app.data.model.ExpenseDto
@@ -33,4 +34,7 @@ interface ReportExpenseApi {
         @Query("from") from: String? = null,
         @Query("to") to: String? = null,
     ): ResponseBody
+
+    @GET("audit-logs")
+    suspend fun getAuditLogs(): DataWrapper<List<AuditLogDto>>
 }

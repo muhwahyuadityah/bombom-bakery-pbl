@@ -1,20 +1,25 @@
 package com.bombombakery.app.ui.orders
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bombombakery.app.R
+import com.bombombakery.app.core.ui.ProductImageHelper
 import com.bombombakery.app.core.util.Formatters
 import com.bombombakery.app.data.model.ProductVariantDto
 import com.bombombakery.app.databinding.ItemOrderPickerBinding
 
 class OrderPickerAdapter(
-    private val onQtyChanged: () -> Unit,
+    private val apiBaseUrl: String,
+    private val onCartChanged: () -> Unit,
 ) : RecyclerView.Adapter<OrderPickerAdapter.VH>() {
 
     data class PickerRow(
         val productName: String,
+        val category: String,
+        val productImageUrl: String?,
         val variant: ProductVariantDto,
     )
 
@@ -22,21 +27,37 @@ class OrderPickerAdapter(
     private val quantities = mutableMapOf<Long, Int>()
     private var selectedChannelId: Long = 0L
 
-    fun submitCatalog(newRows: List<PickerRow>, channelId: Long) {
+    fun submitCartRows(cartRows: List<PickerRow>, channelId: Long) {
         rows.clear()
-        rows.addAll(newRows)
+        rows.addAll(cartRows)
         selectedChannelId = channelId
         notifyDataSetChanged()
-        onQtyChanged()
+        onCartChanged()
+    }
+
+    fun addOrIncrement(row: PickerRow) {
+        val id = row.variant.id
+        val current = quantities[id] ?: 0
+        quantities[id] = current + 1
+        val existingIdx = rows.indexOfFirst { it.variant.id == id }
+        if (existingIdx >= 0) {
+            notifyItemChanged(existingIdx)
+        } else {
+            rows.add(row)
+            notifyItemInserted(rows.lastIndex)
+        }
+        onCartChanged()
     }
 
     fun setChannel(channelId: Long) {
         selectedChannelId = channelId
         notifyDataSetChanged()
-        onQtyChanged()
+        onCartChanged()
     }
 
     fun getSelectedItems(): Map<Long, Int> = quantities.filterValues { it > 0 }
+
+    fun getAllQuantities(): Map<Long, Int> = quantities.toMap()
 
     fun getPriceFor(variant: ProductVariantDto): Int? {
         return variant.channelPrices.firstOrNull { it.channelId == selectedChannelId }?.price
@@ -74,19 +95,17 @@ class OrderPickerAdapter(
         val unitPrice = getPriceFor(v)
 
         b.tvProductVariant.text = "${row.productName} — ${v.name}"
-        b.tvChannelPrice.text = if (unitPrice != null) {
-            Formatters.rupiah(unitPrice)
-        } else {
-            "Harga kanal belum diatur"
-        }
+        ProductImageHelper.bindThumbnail(b.ivVariantPhoto, apiBaseUrl, v.imageUrl ?: row.productImageUrl)
+        b.tvChannelPrice.text = unitPrice?.let(Formatters::rupiah) ?: "Harga kanal belum diatur"
 
-        val stockText = "Tersedia: ${v.availableStock} (Fisik ${v.physicalStock} - Alokasi ${v.reservedStock})"
+        val stockText = if (v.availableStock <= 0) "Stok Habis" else "Tersedia ${v.availableStock} pcs"
         b.tvStockHint.text = stockText
+        val bad = v.availableStock <= 0 || qty > v.availableStock
+        b.tvStockHint.backgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(ctx, if (bad) R.color.bakery_error_bg else R.color.bakery_surface_low),
+        )
         b.tvStockHint.setTextColor(
-            ContextCompat.getColor(
-                ctx,
-                if (v.availableStock <= 0 || qty > v.availableStock) R.color.bakery_error else R.color.bakery_text_secondary,
-            ),
+            ContextCompat.getColor(ctx, if (bad) R.color.bakery_error else R.color.bakery_text_secondary),
         )
 
         b.tvQuantity.text = qty.toString()
@@ -94,19 +113,27 @@ class OrderPickerAdapter(
         b.btnPlus.isEnabled = unitPrice != null
 
         b.btnMinus.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
             val current = quantities[v.id] ?: 0
-            if (current > 0) {
+            if (current <= 1) {
+                quantities.remove(v.id)
+                rows.removeAt(pos)
+                notifyItemRemoved(pos)
+            } else {
                 quantities[v.id] = current - 1
-                notifyItemChanged(holder.bindingAdapterPosition)
-                onQtyChanged()
+                notifyItemChanged(pos)
             }
+            onCartChanged()
         }
 
         b.btnPlus.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
             val current = quantities[v.id] ?: 0
             quantities[v.id] = current + 1
-            notifyItemChanged(holder.bindingAdapterPosition)
-            onQtyChanged()
+            notifyItemChanged(pos)
+            onCartChanged()
         }
     }
 

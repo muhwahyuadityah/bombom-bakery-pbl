@@ -34,19 +34,43 @@ class InventoryAdapter(
 
         val productTitle = item.product?.name?.let { "$it — ${item.name}" } ?: item.name
         b.tvProductVariant.text = productTitle
-        val skuText = item.sku?.takeIf { it.isNotBlank() } ?: "-"
-        b.tvSkuMin.text = "SKU: $skuText • Batas Min: ${item.minimumStock}"
+        val skuPart = item.sku?.takeIf { it.isNotBlank() }?.let { "$it • " } ?: ""
+        b.tvSkuMin.text = "${skuPart}Min. stok ${item.minimumStock} pcs"
 
-        b.tvLowStockBadge.visibility = if (item.isLowStock) View.VISIBLE else View.GONE
+        b.tvLowStockBadge.visibility = View.VISIBLE
+        when {
+            item.availableStock <= 0 -> {
+                b.tvLowStockBadge.text = "HABIS"
+                b.tvLowStockBadge.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(ctx, R.color.bakery_error_bg),
+                )
+                b.tvLowStockBadge.setTextColor(ContextCompat.getColor(ctx, R.color.bakery_error))
+                b.boxAvailable.setBackgroundResource(R.drawable.bg_tonal_error)
+                b.tvAvailableStock.setTextColor(ContextCompat.getColor(ctx, R.color.bakery_error))
+            }
+            item.isLowStock -> {
+                b.tvLowStockBadge.text = "MENIPIS"
+                b.tvLowStockBadge.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(ctx, R.color.bakery_warning_bg),
+                )
+                b.tvLowStockBadge.setTextColor(ContextCompat.getColor(ctx, R.color.bakery_warning))
+                b.boxAvailable.setBackgroundResource(R.drawable.bg_tonal_yellow)
+                b.tvAvailableStock.setTextColor(ContextCompat.getColor(ctx, R.color.bakery_primary_dark))
+            }
+            else -> {
+                b.tvLowStockBadge.text = "AMAN"
+                b.tvLowStockBadge.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(ctx, R.color.bakery_success_bg),
+                )
+                b.tvLowStockBadge.setTextColor(ContextCompat.getColor(ctx, R.color.bakery_success))
+                b.boxAvailable.setBackgroundResource(R.drawable.bg_tonal_success)
+                b.tvAvailableStock.setTextColor(ContextCompat.getColor(ctx, R.color.bakery_success))
+            }
+        }
+
         b.tvPhysicalStock.text = item.physicalStock.toString()
         b.tvReservedStock.text = item.reservedStock.toString()
         b.tvAvailableStock.text = item.availableStock.toString()
-        b.tvAvailableStock.setTextColor(
-            ContextCompat.getColor(
-                ctx,
-                if (item.isLowStock) R.color.bakery_error else R.color.bakery_success,
-            ),
-        )
 
         b.btnRecordProduction.setOnClickListener { onRecordProduction(item) }
         b.btnAdjustStock.setOnClickListener { onAdjustStock(item) }

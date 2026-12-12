@@ -27,4 +27,12 @@ class FormattersTest {
         assertEquals("Produksi Masuk", Formatters.stockHistoryLabel("production_in"))
         assertEquals("Alokasi Pesanan", Formatters.stockHistoryLabel("order_reserved"))
     }
+
+    @Test
+    fun auditEventAndTimestampFormatCleanly() {
+        assertEquals("Akses Ditolak (403)", Formatters.auditEventLabel("access_denied"))
+        assertEquals("Ekspor Laporan", Formatters.auditEventLabel("report_exported"))
+        assertEquals("2026-12-04 17:00", Formatters.shortTimestamp("2026-12-04T17:00:12.000000Z"))
+        assertEquals("-", Formatters.shortTimestamp(null))
+    }
 }

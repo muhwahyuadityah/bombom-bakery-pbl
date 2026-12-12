@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -12,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bombombakery.app.BombomApp
 import com.bombombakery.app.R
+import com.bombombakery.app.core.ui.showCapsule
 import com.bombombakery.app.core.util.UiState
 import com.bombombakery.app.core.util.simpleVmFactory
 import com.bombombakery.app.data.repository.InventoryRepository
@@ -69,6 +69,9 @@ class InventoryFragment : Fragment() {
             }
             binding.tilSearch.visibility =
                 if (mode == InventoryViewModel.Mode.STOCK) View.VISIBLE else View.GONE
+            if (mode == InventoryViewModel.Mode.HISTORY) {
+                binding.tvLowStockAlert.visibility = View.GONE
+            }
             binding.rvInventory.adapter =
                 if (mode == InventoryViewModel.Mode.STOCK) inventoryAdapter else historyAdapter
             viewModel.setMode(mode)
@@ -98,6 +101,13 @@ class InventoryFragment : Fragment() {
                         binding.swipeRefresh.isRefreshing = false
                         binding.tvErrorBanner.visibility = View.GONE
                         inventoryAdapter.submitList(state.data)
+                        val lowCount = state.data.count { it.isLowStock }
+                        if (lowCount > 0) {
+                            binding.tvLowStockAlert.visibility = View.VISIBLE
+                            binding.tvLowStockAlert.text = "Perhatian: $lowCount varian stok menipis atau habis."
+                        } else {
+                            binding.tvLowStockAlert.visibility = View.GONE
+                        }
                         binding.tvEmpty.text = "Tidak ada varian stok yang cocok."
                         binding.tvEmpty.visibility = if (state.data.isEmpty()) View.VISIBLE else View.GONE
                     }
@@ -137,7 +147,7 @@ class InventoryFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.feedback.collect { msg ->
                 if (msg != null) {
-                    Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    showCapsule(msg)
                     viewModel.clearFeedback()
                 }
             }

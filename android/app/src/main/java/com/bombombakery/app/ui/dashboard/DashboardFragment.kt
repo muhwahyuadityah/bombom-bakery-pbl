@@ -17,6 +17,7 @@ import com.bombombakery.app.core.util.simpleVmFactory
 import com.bombombakery.app.data.repository.DashboardRepository
 import com.bombombakery.app.databinding.FragmentDashboardBinding
 import com.bombombakery.app.ui.main.MainActivity
+import com.bombombakery.app.ui.orders.AllMenuActivity
 import com.bombombakery.app.ui.orders.CreateOrderActivity
 import com.bombombakery.app.ui.orders.OrderDetailActivity
 import com.bombombakery.app.ui.orders.OrdersAdapter
@@ -28,11 +29,19 @@ class DashboardFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val app by lazy { requireActivity().application as BombomApp }
+    private val isSuperadmin by lazy { app.tokenManager.isSuperadmin() }
     private val viewModel: DashboardViewModel by viewModels {
         simpleVmFactory { DashboardViewModel(DashboardRepository(app.apiClient)) }
     }
 
-    private val lowStockAdapter = LowStockAdapter()
+    private val menuShowcaseAdapter by lazy {
+        MenuShowcaseAdapter(app.tokenManager.getBaseUrl()) { variant ->
+            startActivity(
+                Intent(requireContext(), CreateOrderActivity::class.java)
+                    .putExtra(CreateOrderActivity.EXTRA_VARIANT_ID, variant.id),
+            )
+        }
+    }
     private val ordersAdapter = OrdersAdapter { order ->
         startActivity(
             Intent(requireContext(), OrderDetailActivity::class.java)
@@ -51,23 +60,29 @@ class DashboardFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.tvGreeting.text = "Halo, ${app.tokenManager.getUserName()}"
-        binding.tvRoleSubtitle.text = if (app.tokenManager.isSuperadmin()) {
-            "Peran: Superadmin (Pemilik)"
+        binding.tvRoleSubtitle.text = if (isSuperadmin) {
+            "Pemilik • Ringkasan Shift & Omzet"
         } else {
-            "Peran: Admin Operasional"
+            "Admin Operasional • Shift Outlet Aktif"
         }
 
-        binding.rvLowStock.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvLowStock.adapter = lowStockAdapter
+        if (!isSuperadmin) {
+            binding.tvHeroMetricLabel.text = "Status Outlet"
+            binding.tvTodaySales.text = "Siap Layani"
+        }
+
+        binding.rvMenuShowcase.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.rvMenuShowcase.adapter = menuShowcaseAdapter
 
         binding.rvRecentOrders.layoutManager = LinearLayoutManager(requireContext())
         binding.rvRecentOrders.adapter = ordersAdapter
 
-        binding.btnQuickNewOrder.setOnClickListener {
-            startActivity(Intent(requireContext(), CreateOrderActivity::class.java))
+        binding.btnSeeAllMenu.setOnClickListener {
+            startActivity(Intent(requireContext(), AllMenuActivity::class.java))
         }
-        binding.btnQuickProduction.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_inventory)
+        binding.btnSeeAllOrders.setOnClickListener {
+            (activity as? MainActivity)?.selectTab(R.id.nav_orders)
         }
         binding.swipeRefresh.setOnRefreshListener { viewModel.load() }
 
@@ -81,16 +96,20 @@ class DashboardFragment : Fragment() {
                     is UiState.Success -> {
                         binding.swipeRefresh.isRefreshing = false
                         binding.tvErrorBanner.visibility = View.GONE
-                        val d = state.data
+                        val d = state.data.summary
+                        val menu = state.data.menuVariants.take(10)
                         binding.tvTodayOrders.text = d.todayOrdersCount.toString()
                         binding.tvActiveOrders.text = d.activeOrdersCount.toString()
-                        binding.tvTodaySales.text = Formatters.rupiah(d.todaySalesAmount)
+                        if (isSuperadmin) {
+                            binding.tvTodaySales.text = Formatters.rupiah(d.todaySalesAmount)
+                        }
 
-                        lowStockAdapter.submitList(d.lowStockVariants)
-                        binding.tvEmptyLowStock.visibility =
-                            if (d.lowStockVariants.isEmpty()) View.VISIBLE else View.GONE
+                        menuShowcaseAdapter.submitList(menu)
+                        binding.headerMenuShowcase.visibility = View.VISIBLE
+                        binding.rvMenuShowcase.visibility = if (menu.isEmpty()) View.GONE else View.VISIBLE
+                        binding.tvEmptyMenu.visibility = if (menu.isEmpty()) View.VISIBLE else View.GONE
 
-                        ordersAdapter.submitList(d.recentOrders)
+                        ordersAdapter.submitList(d.recentOrders.take(4))
                         binding.tvEmptyRecentOrders.visibility =
                             if (d.recentOrders.isEmpty()) View.VISIBLE else View.GONE
                     }

@@ -5,8 +5,8 @@ import android.text.InputType
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.Toast
 import com.bombombakery.app.R
+import com.bombombakery.app.core.ui.CapsuleNotifier
 import com.bombombakery.app.data.model.ChannelPriceInput
 import com.bombombakery.app.data.model.ProductDto
 import com.bombombakery.app.data.model.ProductVariantDto
@@ -32,7 +32,7 @@ object ChannelPriceBottomSheet {
             val name = b.etProductName.text?.toString()?.trim().orEmpty()
             val cat = b.etCategory.text?.toString()?.trim().orEmpty()
             if (name.isEmpty() || cat.isEmpty()) {
-                Toast.makeText(context, "Nama produk dan kategori wajib diisi.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Nama produk dan kategori wajib diisi.", isError = true)
                 return@setOnClickListener
             }
             onSubmit(name, cat)
@@ -60,11 +60,11 @@ object ChannelPriceBottomSheet {
             val sku = b.etSku.text?.toString()?.trim()
             val minStock = b.etMinStock.text?.toString()?.trim()?.toIntOrNull() ?: 5
             if (name.isEmpty()) {
-                Toast.makeText(context, "Nama varian wajib diisi.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Nama varian wajib diisi.", isError = true)
                 return@setOnClickListener
             }
             val prices = collectPrices(priceFields) ?: run {
-                Toast.makeText(context, "Isi angka harga valid untuk kanal yang diisi.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Isi angka harga valid untuk kanal yang diisi.", isError = true)
                 return@setOnClickListener
             }
             onSubmit(name, sku, minStock, prices)
@@ -91,11 +91,11 @@ object ChannelPriceBottomSheet {
 
         b.btnSave.setOnClickListener {
             val prices = collectPrices(priceFields) ?: run {
-                Toast.makeText(context, "Harga harus berupa angka >= 0.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Harga harus berupa angka >= 0.", isError = true)
                 return@setOnClickListener
             }
             if (prices.isEmpty()) {
-                Toast.makeText(context, "Minimal 1 harga kanal wajib diisi.", Toast.LENGTH_SHORT).show()
+                CapsuleNotifier.show(dialog.window, context, "Minimal 1 harga kanal wajib diisi.", isError = true)
                 return@setOnClickListener
             }
             onSubmit(prices)
@@ -119,10 +119,13 @@ object ChannelPriceBottomSheet {
             val til = TextInputLayout(
                 context,
                 null,
-                com.google.android.material.R.attr.textInputOutlinedStyle,
+                com.google.android.material.R.attr.textInputFilledStyle,
             ).apply {
                 hint = "Harga ${channel.name} (Rp)"
-                boxBackgroundColor = context.getColor(R.color.bakery_bg)
+                boxBackgroundMode = TextInputLayout.BOX_BACKGROUND_FILLED
+                boxBackgroundColor = context.getColor(R.color.bakery_surface_low)
+                boxStrokeWidth = 0
+                setBoxCornerRadii(36f, 36f, 36f, 36f)
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,

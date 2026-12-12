@@ -1,14 +1,30 @@
 package com.bombombakery.app.core.util
 
 import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.graphics.Color
 import android.view.View
 import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.bombombakery.app.R
+
+fun ComponentActivity.enableWarmEdgeToEdge() {
+    val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+        Configuration.UI_MODE_NIGHT_YES
+    val barStyle = if (isNight) {
+        SystemBarStyle.dark(Color.TRANSPARENT)
+    } else {
+        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+    }
+    enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+}
 
 fun View.applySystemBarInsets(applyBottom: Boolean = true) {
     val startLeft = paddingLeft

@@ -4,41 +4,127 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/bakery_primary_fixed</item>
         <item name="colorOnPrimaryContainer">@color/bakery_text_primary</item>
-        <item name="colorSecondary">@color/bakery_secondary_container</item>
-        <item name="colorOnSecondary">@color/bakery_text_primary</item>
+        <item name="colorSecondary">@color/bakery_secondary</item>
+        <item name="colorOnSecondary">@color/bakery_espresso</item>
+        <item name="colorSecondaryContainer">@color/bakery_secondary_cream</item>
+        <item name="colorOnSecondaryContainer">@color/bakery_text_primary</item>
         <item name="colorSurface">@color/bakery_surface</item>
         <item name="colorOnSurface">@color/bakery_text_primary</item>
         <item name="colorOnSurfaceVariant">@color/bakery_text_secondary</item>
         <item name="colorOutline">@color/bakery_border</item>
         <item name="colorError">@color/bakery_error</item>
         <item name="android:colorBackground">@color/bakery_bg</item>
-        <item name="android:statusBarColor">@color/bakery_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.BombomBakery" parent="Base.Theme.BombomBakery" />
 
-    <style name="Widget.Bombom.Card" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardBackgroundColor">@color/bakery_surface</item>
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">2dp</item>
-        <item name="strokeColor">@color/bakery_border</item>
-        <item name="strokeWidth">1dp</item>
+    <style name="Theme.BombomBakery.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bakery_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.BombomBakery</item>
     </style>
 
+    <!-- Soft Rounded Borderless Card (Zero Rigid Boxes) -->
+    <style name="Widget.Bombom.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/bakery_surface</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">3dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Soft Filled Input (Warm Wheat Tonal Tray, Zero Harsh Box) -->
+    <style name="Widget.Bombom.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/bakery_surface_low</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeColor">@color/bakery_primary</item>
+        <item name="hintTextColor">@color/bakery_primary_dark</item>
+    </style>
+
+    <!-- Caramel Bake Primary CTA (Full Rounded Pill) -->
     <style name="Widget.Bombom.PrimaryButton" parent="Widget.Material3.Button">
         <item name="backgroundTint">@color/bakery_primary</item>
         <item name="android:textColor">@color/white</item>
-        <item name="cornerRadius">12dp</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="iconTint">@color/white</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
-    <style name="Widget.Bombom.SecondaryButton" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="strokeColor">@color/bakery_border</item>
-        <item name="android:textColor">@color/bakery_text_primary</item>
-        <item name="cornerRadius">12dp</item>
-        <item name="android:minHeight">48dp</item>
+    <!-- Honey Gold Pill CTA -->
+    <style name="Widget.Bombom.WarmYellowButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/bakery_secondary</item>
+        <item name="android:textColor">@color/bakery_espresso</item>
+        <item name="iconTint">@color/bakery_espresso</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Espresso Hero Button -->
+    <style name="Widget.Bombom.EspressoButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/bakery_espresso</item>
+        <item name="android:textColor">@color/bakery_espresso_text</item>
+        <item name="iconTint">@color/bakery_secondary</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Soft Wheat Tonal Secondary Button -->
+    <style name="Widget.Bombom.SecondaryButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/bakery_surface_low</item>
+        <item name="android:textColor">@color/bakery_text_primary</item>
+        <item name="iconTint">@color/bakery_text_primary</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Soft Tonal Danger Button -->
+    <style name="Widget.Bombom.DangerButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/bakery_error_bg</item>
+        <item name="android:textColor">@color/bakery_error</item>
+        <item name="iconTint">@color/bakery_error</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Flowing Pill Filter Chip (Zero Rigid Border) -->
+    <style name="Widget.Bombom.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_warm_bg</item>
+        <item name="chipStrokeColor">@color/chip_warm_stroke</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="android:textColor">@color/chip_warm_text</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">42dp</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
+    <style name="Widget.Bombom.CircleAvatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Widget.Bombom.RoundedThumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="Widget.Bombom.NavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/bakery_espresso_chip</item>
     </style>
 </resources>
