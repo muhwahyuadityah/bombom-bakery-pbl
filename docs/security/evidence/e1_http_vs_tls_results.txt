@@ -1,0 +1,18 @@
+=== HASIL EKSPERIMEN E1: DATA DALAM PERJALANAN (HTTP vs HTTPS/TLS) ===
+Waktu uji: 2026-12-14 21:14:30
+Endpoint diuji: POST /api/login dan GET /api/reports/summary
+Pengulangan: 3 kali Kondisi A (HTTP port 8000) dan 3 kali Kondisi B (HTTPS/TLS port 8443)
+
+--- KONDISI A: HTTP CLEARTEXT (Port 8000, Tanpa TLS) ---
+Pengulangan A-1: HTTP login=200, report=200 | Password terbaca=True, Header Bearer terbaca=True (token 1|1p****), Payload laporan terbaca=True | Total byte wire=1409
+Pengulangan A-2: HTTP login=200, report=200 | Password terbaca=True, Header Bearer terbaca=True (token 2|YQ****), Payload laporan terbaca=True | Total byte wire=1409
+Pengulangan A-3: HTTP login=200, report=200 | Password terbaca=True, Header Bearer terbaca=True (token 3|Ni****), Payload laporan terbaca=True | Total byte wire=1409
+
+--- KONDISI B: HTTPS/TLS TERENKRIPSI (Port 8443, OpenSSL X.509) ---
+Pengulangan B-1: HTTPS login=200, report=200 | TLS Handshake+AppData terdeteksi=True | Password terbaca=False, Header Bearer terbaca=False (token 4|1Z****), Payload laporan terbaca=False | Total byte wire=10749
+Pengulangan B-2: HTTPS login=200, report=200 | TLS Handshake+AppData terdeteksi=True | Password terbaca=False, Header Bearer terbaca=False (token 5|R7****), Payload laporan terbaca=False | Total byte wire=10749
+Pengulangan B-3: HTTPS login=200, report=200 | TLS Handshake+AppData terdeteksi=True | Password terbaca=False, Header Bearer terbaca=False (token 6|GC****), Payload laporan terbaca=False | Total byte wire=10749
+
+RINGKASAN E1: Kondisi A terbaca = 3/3 | Kondisi B terbaca = 0/3
+Konfigurasi Android Release terverifikasi (jadx): cleartextTrafficPermitted="false"
+Berkas capture Wireshark: docs/security/evidence/e1_http_vs_tls_sample.pcap

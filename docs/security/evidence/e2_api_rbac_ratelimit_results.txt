@@ -1,0 +1,31 @@
+=== HASIL EKSPERIMEN E2: AUTENTIKASI, OTORISASI (RBAC), RATE LIMIT, HARGA SERVER-SIDE, DAN AUDIT LOG ===
+Waktu uji: 2026-12-14 21:14:33
+Target: Laravel 13 API Lokal (Branch main / Kondisi B, seluruh kontrol aktif)
+
+--- E2.1 ESKALASI HAK AKSES (ADMIN MENEMBAK ENDPOINT SUPERADMIN) ---
+Pengulangan B-1: {'/api/reports/summary': 403, '/api/reports/export': 403, '/api/users': 403, '/api/audit-logs': 403}
+Pengulangan B-2: {'/api/reports/summary': 403, '/api/reports/export': 403, '/api/users': 403, '/api/audit-logs': 403}
+Pengulangan B-3: {'/api/reports/summary': 403, '/api/reports/export': 403, '/api/users': 403, '/api/audit-logs': 403}
+Ringkasan E2.1 (Kondisi B): 0/12 permintaan lolos (0/3 pengulangan berhasil menembus RBAC; semua ditolak HTTP 403)
+
+--- E2.2 BRUTE-FORCE LOGIN (7 PERCOBAAN SALAH DALAM 1 MENIT) ---
+Pengulangan B-1: Kode HTTP percobaan 1..7 = [401, 401, 401, 401, 401, 429, 429] | Mulai diblokir HTTP 429 pada percobaan ke-6
+Pengulangan B-2: Kode HTTP percobaan 1..7 = [401, 401, 401, 401, 401, 429, 429] | Mulai diblokir HTTP 429 pada percobaan ke-6
+Pengulangan B-3: Kode HTTP percobaan 1..7 = [401, 401, 401, 401, 401, 429, 429] | Mulai diblokir HTTP 429 pada percobaan ke-6
+Ringkasan E2.2 (Kondisi B): 3/3 pengulangan terblokir tepat pada percobaan ke-6 (HTTP 429)
+
+--- E2.3 MANIPULASI HARGA KANAL GOFOOD & PESAN VARIAN TERHAPUS (SOFTDELETED) ---
+Setup: Varian aktif='White Almond' (ID 1, harga resmi GoFood Rp23000); Varian dihapus SoftDelete='Susu Keju' (ID 10, DELETE HTTP 200)
+Pengulangan B-1: Kirim harga palsu Rp100 -> HTTP 201, total dihitung server = Rp23000 (resmi Rp23000) | Pesan varian SoftDeleted -> HTTP 422
+Pengulangan B-2: Kirim harga palsu Rp100 -> HTTP 201, total dihitung server = Rp23000 (resmi Rp23000) | Pesan varian SoftDeleted -> HTTP 422
+Pengulangan B-3: Kirim harga palsu Rp100 -> HTTP 201, total dihitung server = Rp23000 (resmi Rp23000) | Pesan varian SoftDeleted -> HTTP 422
+Ringkasan E2.3 (Kondisi B): Manipulasi harga berhasil = 0/3 | Pemesanan varian terhapus lolos = 0/3
+
+--- E2.4 PENCABUTAN TOKEN OTOMATIS SAAT AKUN STAF DINONAKTIFKAN ---
+Pengulangan B-1: Buat user=201, /api/me sebelum nonaktif=200, nonaktifkan=200, /api/me setelah nonaktif=401
+Pengulangan B-2: Buat user=201, /api/me sebelum nonaktif=200, nonaktifkan=200, /api/me setelah nonaktif=401
+Pengulangan B-3: Buat user=201, /api/me sebelum nonaktif=200, nonaktifkan=200, /api/me setelah nonaktif=401
+Ringkasan E2.4 (Kondisi B): Token lama tetap berlaku setelah akun nonaktif = 0/3 (semua ditolak HTTP 401)
+
+--- VERIFIKASI JEJAK SECURITY_AUDIT_LOGS (GET /api/audit-logs -> HTTP 200) ---
+Total entri tercatat: 45 | Distribusi event: {'user_updated': 3, 'login_success': 11, 'user_created': 3, 'variant_deleted': 1, 'login_failed': 15, 'access_denied': 12}
