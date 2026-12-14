@@ -1,0 +1,24 @@
+=== DEBUG APK (app-debug.apk) ===
+Total non-library Java files scanned: 1145
+Decompiled classes under com/bombombakery/app: 204
+Sample class names (first 12): ['BombomApp.java', 'BuildConfig.java', 'R.java', 'core\\network\\ApiClient.java', 'core\\network\\AuthInterceptor.java', 'core\\network\\api\\AuthApi.java', 'core\\network\\api\\DashboardApi.java', 'core\\network\\api\\InventoryApi.java', 'core\\network\\api\\OrderApi.java', 'core\\network\\api\\ProductApi.java', 'core\\network\\api\\ReportExpenseApi.java', 'core\\network\\api\\UserApi.java']
+Manifest android:debuggable="true": True
+Manifest android:allowBackup="false": True
+network_security_config.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>
+Pattern hits in decompiled app/obfuscated sources: {'private_key': 0, 'seed_passwords': 0, 'firebase_admin_sa': 0, 'http_local_url': 1, 'https_release_url': 0, 'encrypted_prefs_ref': 1, 'http_logging_interceptor_ref': 3}
+=== RELEASE APK (app-release-unsigned.apk) ===
+Total non-library Java files scanned: 2580
+Decompiled classes under com/bombombakery/app: 8
+Sample class names (first 12): ['BombomApp.java', 'R.java', 'ui\\login\\LoginActivity.java', 'ui\\main\\MainActivity.java', 'ui\\orders\\AllMenuActivity.java', 'ui\\orders\\CreateOrderActivity.java', 'ui\\orders\\OrderDetailActivity.java', 'ui\\settings\\AccountActivity.java']
+Manifest android:debuggable="true": False
+Manifest android:allowBackup="false": True
+network_security_config.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"/>
+</network-security-config>
+Pattern hits in decompiled app/obfuscated sources: {'private_key': 0, 'seed_passwords': 0, 'firebase_admin_sa': 1, 'http_local_url': 0, 'https_release_url': 1, 'encrypted_prefs_ref': 2, 'http_logging_interceptor_ref': 1}

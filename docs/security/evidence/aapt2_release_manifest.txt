@@ -1,0 +1,141 @@
+﻿
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.per
+mission.INTERNET")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.ACCESS_NETWORK_STATE" (Raw: 
+"android.permission.ACCESS_NETWORK_STATE")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.providers.gsf.permission.REA
+D_GSERVICES" (Raw: "com.google.android.providers.gsf.permission.READ_GSERVICES")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.DYNAMIC_RECEIVER_NOT_EXPOR
+TED_PERMISSION" (Raw: "com.bombombakery.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.DYNAMIC_RECEIVER_NOT_EXPOR
+TED_PERMISSION" (Raw: "com.bombombakery.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.BombomApp" (Raw: "com.bomb
+ombakery.app.BombomApp")
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f140009
+          E: activity (line=32)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.ui.login.LoginActivity
+" (Raw: "com.bombombakery.app.ui.login.LoginActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN" (Raw: "
+android.intent.action.MAIN")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.LAUNCHER" (
+Raw: "android.intent.category.LAUNCHER")
+          E: activity (line=43)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.ui.main.MainActivity" 
+(Raw: "com.bombombakery.app.ui.main.MainActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: activity (line=46)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.ui.orders.CreateOrderA
+ctivity" (Raw: "com.bombombakery.app.ui.orders.CreateOrderActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: activity (line=50)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.ui.orders.AllMenuActiv
+ity" (Raw: "com.bombombakery.app.ui.orders.AllMenuActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: activity (line=54)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.ui.orders.OrderDetailA
+ctivity" (Raw: "com.bombombakery.app.ui.orders.OrderDetailActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: activity (line=57)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.bombombakery.app.ui.settings.AccountAct
+ivity" (Raw: "com.bombombakery.app.ui.settings.AccountActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: provider (line=61)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.core.content.FileProvider" (Raw: "
+androidx.core.content.FileProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+            A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="com.bombombakery.app.fileprovider" (
+Raw: "com.bombombakery.app.fileprovider")
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.support.FILE_PROVIDER_PATHS" (R
+aw: "android.support.FILE_PROVIDER_PATHS")
+          E: activity (line=71)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.firebase.auth.internal.GenericId
+pActivity" (Raw: "com.google.firebase.auth.internal.GenericIdpActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.VIEW" (Raw: "
+android.intent.action.VIEW")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.DEFAULT" (R
+aw: "android.intent.category.DEFAULT")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.BROWSABLE" 
+(Raw: "android.intent.category.BROWSABLE")
+          E: activity (line=89)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.firebase.auth.internal.Recaptcha
+Activity" (Raw: "com.google.firebase.auth.internal.RecaptchaActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.VIEW" (Raw: "
+android.intent.action.VIEW")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.DEFAULT" (R
+aw: "android.intent.category.DEFAULT")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.BROWSABLE" 
+(Raw: "android.intent.category.BROWSABLE")
+          E: service (line=108)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.firebase.components.ComponentDis
+coveryService" (Raw: "com.google.firebase.components.ComponentDiscoveryService")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.firebase.components:com.goog
+le.firebase.auth.FirebaseAuthRegistrar" (Raw: "com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegi
+strar")
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.firebase.components:com.goog
+le.firebase.FirebaseCommonKtxRegistrar" (Raw: "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegi
+strar")
+          E: service (line=119)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.credentials.playservices.Credentia
+lProviderMetadataHolder" (Raw: "androidx.credentials.playservices.CredentialProviderMetadataHolder")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.credentials.CREDENTIAL_PROVIDE
+R_KEY" (Raw: "androidx.credentials.CREDENTIAL_PROVIDER_KEY")
+                A: http://schemas.android.com/apk/res/android:value(0x01010024)="androidx.credentials.playservices.Cred
+entialProviderPlayServicesImpl" (Raw: "androidx.credentials.playservices.CredentialProviderPlayServicesImpl")
+          E: activity (line=128)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.credentials.playservices.HiddenAct
+ivity" (Raw: "androidx.credentials.playservices.HiddenActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: activity (line=136)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.gms.auth.api.signin.inte
+rnal.SignInHubActivity" (Raw: "com.google.android.gms.auth.api.signin.internal.SignInHubActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: service (line=145)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.gms.auth.api.signin.Revo
+cationBoundService" (Raw: "com.google.android.gms.auth.api.signin.RevocationBoundService")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+          E: provider (line=151)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.firebase.provider.FirebaseInitPr
+ovider" (Raw: "com.google.firebase.provider.FirebaseInitProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+            A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="com.bombombakery.app.firebaseinitpro
+vider" (Raw: "com.bombombakery.app.firebaseinitprovider")
+          E: activity (line=158)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.gms.common.api.GoogleApi
+Activity" (Raw: "com.google.android.gms.common.api.GoogleApiActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: provider (line=163)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.startup.InitializationProvider" (R
+aw: "androidx.startup.InitializationProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.emoji2.text.EmojiCompatInitial
+izer" (Raw: "androidx.emoji2.text.EmojiCompatInitializer")
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.lifecycle.ProcessLifecycleInit
+ializer" (Raw: "androidx.lifecycle.ProcessLifecycleInitializer")
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.ProfileInstal
+lerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
+          E: receiver (line=178)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.ProfileInstallRec
+eiver" (Raw: "androidx.profileinstaller.ProfileInstallReceiver")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.IN
+STALL_PROFILE" (Raw: "androidx.profileinstaller.action.INSTALL_PROFILE")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.SK
+IP_FILE" (Raw: "androidx.profileinstaller.action.SKIP_FILE")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.SA
+VE_PROFILE" (Raw: "androidx.profileinstaller.action.SAVE_PROFILE")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.BE
+NCHMARK_OPERATION" (Raw: "androidx.profileinstaller.action.BENCHMARK_OPERATION")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.gms.version" (Raw: "com.
+google.android.gms.version")
+          E: activity (line=201)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.play.core.common.PlayCor
+eDialogWrapperActivity" (Raw: "com.google.android.play.core.common.PlayCoreDialogWrapperActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+
+
